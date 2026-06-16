@@ -1,32 +1,34 @@
+const api = require('../../utils/api');
+
 Page({
     data: {
-        account: '',
+        phone: '',
         password: '',
         passwordVisible: false,
         loading: false,
     },
 
-    // 账号输入
-    onAccountInput(e) {
-        this.setData({ account: e.detail.value });
+    onPhoneInput(e) {
+        this.setData({ phone: e.detail.value });
     },
 
-    // 密码输入
     onPasswordInput(e) {
         this.setData({ password: e.detail.value });
     },
 
-    // 切换密码可见性
     togglePasswordVisible() {
         this.setData({ passwordVisible: !this.data.passwordVisible });
     },
 
-    // 登录
     onLogin() {
-        const { account, password } = this.data;
+        const { phone, password } = this.data;
 
-        if (!account.trim()) {
-            wx.showToast({ title: '请输入账号', icon: 'none' });
+        if (!phone.trim()) {
+            wx.showToast({ title: '请输入手机号', icon: 'none' });
+            return;
+        }
+        if (!/^1[3-9]\d{9}$/.test(phone.trim())) {
+            wx.showToast({ title: '请输入正确的手机号', icon: 'none' });
             return;
         }
         if (!password.trim()) {
@@ -36,23 +38,29 @@ Page({
 
         this.setData({ loading: true });
 
-        // TODO: 调用后端登录接口
-        wx.showToast({ title: '登录成功', icon: 'success' });
-        this.setData({ loading: false });
-
-        // 登录成功后跳转到首页
-        // wx.switchTab({ url: '/pages/home/home' });
+        api.login(phone.trim(), password)
+            .then((res) => {
+                this.setData({ loading: false });
+                wx.showToast({ title: '登录成功', icon: 'success' });
+                // 存储 token 和用户信息
+                if (res.data && res.data.token) {
+                    wx.setStorageSync('token', res.data.token);
+                }
+                wx.setStorageSync('userInfo', res.data);
+                setTimeout(() => {
+                    wx.switchTab({ url: '/pages/home/home' });
+                }, 1000);
+            })
+            .catch(() => {
+                this.setData({ loading: false });
+            });
     },
 
-    // 注册
     onRegister() {
-        wx.showToast({ title: '注册功能开发中', icon: 'none' });
-        // wx.navigateTo({ url: '/pages/register/register' });
+        wx.navigateTo({ url: '/pages/register/register' });
     },
 
-    // 忘记密码
     onForgotPassword() {
         wx.showToast({ title: '忘记密码功能开发中', icon: 'none' });
-        // wx.navigateTo({ url: '/pages/forgot-password/forgot-password' });
     },
 });

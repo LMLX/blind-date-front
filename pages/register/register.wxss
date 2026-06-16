@@ -1,0 +1,60 @@
+.register-page {
+  min-height: 100vh;
+  background-color: #fff;
+  padding: 0 48rpx;
+  box-sizing: border-box;
+}
+
+.register-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 60rpx;
+  padding-bottom: 60rpx;
+}
+
+.register-logo {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffe4e6, #fecdd3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+
+.register-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.register-desc {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.register-form {
+  width: 100%;
+}
+
+.register-form .t-input {
+  margin-bottom: 24rpx;
+}
+
+.register-extra {
+  display: flex;
+  justify-content: center;
+  padding: 12rpx 0 48rpx;
+}
+
+.register-link {
+  font-size: 28rpx;
+  color: #0052d9;
+}
+
+.register-link:active {
+  opacity: 0.7;
+}

@@ -1,0 +1,76 @@
+<t-navbar title="注册账号" leftArrow />
+<view class="register-page">
+  <view class="register-header">
+    <view class="register-logo">
+      <t-icon name="heart" size="56" color="#E34D59" />
+    </view>
+    <view class="register-title">创建账号</view>
+    <view class="register-desc">填写信息完成注册</view>
+  </view>
+
+  <view class="register-form">
+    <t-input
+      label="手机号"
+      placeholder="请输入手机号"
+      value="{{phone}}"
+      type="number"
+      maxlength="11"
+      clearable
+      prefixIcon="{{ { name: 'user', ariaLabel: '手机号' } }}"
+      bindchange="onPhoneInput"
+    />
+    <t-input
+      label="姓名"
+      placeholder="请输入姓名"
+      value="{{name}}"
+      clearable
+      prefixIcon="{{ { name: 'user-checked', ariaLabel: '姓名' } }}"
+      bindchange="onNameInput"
+    />
+    <t-input
+      label="机构名称"
+      placeholder="请输入机构名称"
+      value="{{tenantName}}"
+      clearable
+      prefixIcon="{{ { name: 'building', ariaLabel: '机构' } }}"
+      bindchange="onTenantNameInput"
+    />
+    <t-input
+      label="密码"
+      placeholder="请输入6位以上密码"
+      value="{{password}}"
+      type="{{passwordVisible ? 'text' : 'password'}}"
+      clearable
+      prefixIcon="{{ { name: 'lock-on', ariaLabel: '密码' } }}"
+      suffixIcon="{{ { name: passwordVisible ? 'browse' : 'browse-off', ariaLabel: '切换密码可见性' } }}"
+      bindsuffixiconclick="togglePasswordVisible"
+      bindchange="onPasswordInput"
+    />
+    <t-input
+      label="确认密码"
+      placeholder="请再次输入密码"
+      value="{{confirmPassword}}"
+      type="{{confirmPasswordVisible ? 'text' : 'password'}}"
+      clearable
+      prefixIcon="{{ { name: 'lock-on', ariaLabel: '确认密码' } }}"
+      suffixIcon="{{ { name: confirmPasswordVisible ? 'browse' : 'browse-off', ariaLabel: '切换密码可见性' } }}"
+      bindsuffixiconclick="toggleConfirmPasswordVisible"
+      bindchange="onConfirmPasswordInput"
+    />
+
+    <view class="register-extra">
+      <view class="register-link" bindtap="goLogin">已有账号？去登录</view>
+    </view>
+
+    <t-button
+      theme="primary"
+      size="large"
+      block
+      loading="{{loading}}"
+      disabled="{{!phone || !password || !confirmPassword || !name || !tenantName}}"
+      bindtap="onRegister"
+    >
+      注 册
+    </t-button>
+  </view>
+</view>
