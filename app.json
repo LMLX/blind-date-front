@@ -1,6 +1,7 @@
 {
   "darkmode": true,
   "pages": [
+    "pages/login/login",
     "pages/home/home",
     "pages/button/button",
     "pages/button/skyline/button",

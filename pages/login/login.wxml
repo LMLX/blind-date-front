@@ -1,0 +1,50 @@
+<t-navbar title="登录" leftArrow />
+<view class="login-page">
+  <!-- Logo / 标题区域 -->
+  <view class="login-header">
+    <view class="login-logo">
+      <t-icon name="heart" size="64" color="#E34D59" />
+    </view>
+    <view class="login-title">红娘相亲</view>
+    <view class="login-subtitle">信息录入系统</view>
+  </view>
+
+  <!-- 登录表单 -->
+  <view class="login-form">
+    <t-input
+      label="账号"
+      placeholder="请输入账号"
+      value="{{account}}"
+      clearable
+      prefixIcon="{{ { name: 'user', ariaLabel: '账号' } }}"
+      bindchange="onAccountInput"
+    />
+    <t-input
+      label="密码"
+      placeholder="请输入密码"
+      value="{{password}}"
+      type="{{passwordVisible ? 'text' : 'password'}}"
+      clearable
+      prefixIcon="{{ { name: 'lock-on', ariaLabel: '密码' } }}"
+      suffixIcon="{{ { name: passwordVisible ? 'browse' : 'browse-off', ariaLabel: '切换密码可见性' } }}"
+      bindsuffixiconclick="togglePasswordVisible"
+      bindchange="onPasswordInput"
+    />
+
+    <view class="login-extra">
+      <view class="login-link" bindtap="onRegister">注册账号</view>
+      <view class="login-link" bindtap="onForgotPassword">忘记密码</view>
+    </view>
+
+    <t-button
+      theme="primary"
+      size="large"
+      block
+      loading="{{loading}}"
+      disabled="{{!account || !password}}"
+      bindtap="onLogin"
+    >
+      登 录
+    </t-button>
+  </view>
+</view>
